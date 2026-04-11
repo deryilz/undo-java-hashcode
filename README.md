@@ -111,7 +111,7 @@ Let's rename this special number -1108378657 to I, so we don't have to remember 
 
 Now we can put this together. Remember how earlier we said we'd have to search 26^8 strings, which is roughly 209 billion. Let's try a new approach called meet-in-the-middle.
 
-We generate all strings up to length 4. (Yes, only half of 8, because this is the max length of our `end` and `start` strings.) Then we put these all into a HashMap, using `map.put(string.hashCode(), string)`. In other words, we can easily search for a string of length 4 if we know its hash code. This map doesn't take very much time to generate, since the number of entries in this case is only around 26^4 + 26^3 + ... + 26^0, or 475 thousand.
+We generate all strings up to length 4. (Yes, only half of 8, because this is the max length of our `end` and `start` strings.) Then we put these all into a HashMap, using `map.put(string.hashCode(), string)`. In other words, we can easily search for a string of length 4 if we know its hash code. This map doesn't take very much time to generate, since the number of entries in this case is only around `26^4 + 26^3 + ... + 26^0`, or 475 thousand.
 
 Now that all the half-strings are in a map, we can use the formula to find working pairs.
 - We go through each entry of `(hash, string)` in the map.
