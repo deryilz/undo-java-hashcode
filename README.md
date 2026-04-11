@@ -85,7 +85,7 @@ H - hash(end) = 31^len(end) * hash(start)
 
 So, if we have an ending half of our mystery string, we can easily find what the hash of the starting half would have to be. Then `start + end` will have a hash of `H`. That's pretty cool!
 
-But wait, division? Won't that be an issue in Java, where `3 / 2` is 1? Integer division seems like it would mess things up here. You can solve this with a really cool math trick: modular inverses. There is a really general rule about these, but for int math all you need to know is this:
+But wait, division? Won't that be an issue in Java, where `3 / 2` is 1? Integer division seems like it would mess things up here. Not quite! You can solve this with a really cool math trick: modular inverses. There is a really general rule about these, but for int math all you need to know is this:
 
 > For every odd int `a`, there is exactly one other int `b` where `a * b = 1`
 
