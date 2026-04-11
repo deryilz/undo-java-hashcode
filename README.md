@@ -41,7 +41,7 @@ First of all, let's say we restrict the strings to be lowercase alphabetical cha
 
 Trying all 26^8 strings would take too long! That number is roughly 209 billion which is a bit too many.
 
-To make things easier, let's try to split up the problem and see what happens to the hash when we concatinate two strings together. Let's keep n as the length of the start string, and set m to be the size of the end one:
+To make things easier, let's try to split up the problem and see what happens to the hash when we concatenate two strings together. Let's keep n as the length of the start string, and set m to be the size of the end one:
 
 ```
 hash(start + end) =
@@ -89,7 +89,7 @@ But wait, division? Won't that be an issue in Java, where `3 / 2` is 1? Integer 
 
 > For every odd int `a`, there is exactly one other int `b` where `a * b = 1`
 
-Which means, of course, `b = 1 / a` (in math, not Java). Therefore we call `b` the inverse of `a`. Multiplying any number by `a` then `b` will just take you back to the starting number, since `x * a * b = x * (a * b) = x * 1`. In other words, multiplying by `b` is the exact same as dividing by `a`.
+Which means, of course, `b = 1 / a` (in math, not Java). Therefore we call `b` the inverse of `a`. Multiplying any Java int by `a` then `b` will just take you back to the starting number, since `x * a * b = x * (a * b) = x * 1`. In other words, multiplying by `b` is the exact same as dividing by `a`.
 
 For our integer 31, the corresponding integer is -1108378657. Why?
 
@@ -99,7 +99,7 @@ Well, first of all, signed form is weird. As an unsigned (positive) number, -110
 
 98784247809 % 2^32 = 1
 
-So, as an int, multiplying these two numbers would overflow a bunch of times over the 2^32 boundary before finally resulting in a 1.
+So, in int math, multiplying these two numbers would overflow a bunch of times over the 2^32 boundary before finally resulting in a 1.
 
 Let's rename this special number -1108378657 to I, so we don't have to remember it. Remember, I is the inverse of 31. So multiplying by I^len(end) is the same as dividing by 31^len(end). Therefore we can substitute that into our equation to get something more Java-friendly:
 
